@@ -10,6 +10,16 @@
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>
+    /* Si le script principal plante, affiche l'erreur et sa ligne au lieu d'une page vide */
+    window.addEventListener("error", function (e) {
+      var show = function () {
+        var b = document.getElementById("jserr") || document.body.appendChild(Object.assign(document.createElement("div"), { id: "jserr" }));
+        b.textContent = "Erreur JavaScript ligne " + (e.lineno || "?") + " : " + (e.message || "inconnue") + ". Le contenu reste affiché, mais corrige cette ligne dans index.html.";
+      };
+      document.body ? show() : document.addEventListener("DOMContentLoaded", show);
+    });
+  </script>
 </head>
 
 <body>
@@ -42,7 +52,7 @@
           <div>
             <span class="tag">BTS SIO option SISR</span><span class="tag b">Session 2027</span><span class="tag d">En
               alternance</span>
-            <h1>Jessy THIBAUT, futur administrateur systèmes et réseaux</h1>
+            <h1>Jessy THIBAUT</h1>
             <p class="lead">J'administre l'environnement Microsoft 365 de mon entreprise et je monte des infrastructures
               Windows, Linux et Cisco en formation. Mon objectif : me spécialiser en cybersécurité.</p>
           </div>
@@ -53,7 +63,7 @@
               <li>Poursuivre en licence informatique ou en bachelor cybersécurité en alternance.</li>
             </ol>
             <div class="btns"><a class="btn" href="#epreuves">Tableau de synthèse</a><a class="btn ghost"
-                href="cv-jessy-thibaut.pdf" download>Mon CV (PDF)</a></div>
+                href="Jessy_THIBAUT_CV_2026.pdf" target="_blank" rel="noopener">Mon CV (PDF)</a></div>
           </div>
         </div>
       </div>
@@ -61,9 +71,9 @@
       <div class="band net">
         <div class="wrap">
           <div class="fig" id="fig" role="img"
-            aria-label="Schéma réseau : Internet et Microsoft 365, pare-feu pfSense (atelier A3), switch Cisco (atelier A4), serveur Active Directory (atelier A1), serveur GLPI (atelier A2) et poste client">
+            aria-label="Schéma réseau : Internet et Microsoft 365, pare-feu pfSense (atelier A3), switch Cisco (atelier A4), serveur Active Directory (atelier A1), serveur GLPI (réalisation en entreprise P3) et poste client">
             <svg id="netsvg"></svg></div>
-          <p class="cap">Mes ateliers pro placés sur un même réseau. Clique sur un équipement pour ouvrir l'atelier.</p>
+          <p class="cap">Mes réalisations placées sur un même réseau. Clique sur un équipement pour ouvrir sa page.</p>
         </div>
       </div>
 
@@ -143,15 +153,13 @@
           </div>
           <div class="card">
             <h3>Mon CV</h3>
-            <p>Version à jour de décembre 2026 : formation, alternance, compétences techniques et certifications.</p>
-            <div class="btns"><a class="btn" href="cv-jessy-thibaut.pdf" download>Télécharger mon CV</a><a
+            <p>Mon CV 2026 au format PDF.</p>
+            <div class="btns"><a class="btn" href="Jessy_THIBAUT_CV_2026.pdf" target="_blank" rel="noopener">Voir mon CV</a><a
                 class="btn ghost" href="https://www.linkedin.com/">Profil LinkedIn</a><a class="btn ghost"
                 href="#certifications">Mes certifications</a></div>
           </div>
         </div>
         <div class="wrap">
-          <p class="sample" style="margin-top:16px">Entreprise, école et dates sont des exemples à remplacer par tes
-            vraies infos.</p>
         </div>
       </div>
 
@@ -171,8 +179,7 @@
           <div class="scroll">
             <table class="stack" id="synth"></table>
           </div>
-          <div class="btns" style="margin-top:22px"><a class="btn" href="tableau-de-synthese.xlsx" download>Télécharger
-              le fichier officiel</a></div>
+          <div class="btns" style="margin-top:22px"><a class="btn" href="6-%20Annexe%206-1%20-%20Tableau%20de%20synth%C3%A8se%20-%20Epreuve%20E5%20-%20BTS%20SIO%202023.xlsx" download>Télécharger le tableau de synthèse officiel (.xlsx)</a></div>
         </div>
       </div>
       <div class="band alt">
@@ -182,8 +189,6 @@
             <p>Administration des systèmes et des réseaux, épreuve pratique</p>
           </div>
           <div class="grid2" id="e6"></div>
-          <p class="sample" style="margin-top:16px">Contenu des fiches donné en exemple : reprends l'intitulé exact de
-            tes fiches officielles.</p>
         </div>
       </div>
     </section>
@@ -196,7 +201,7 @@
             <h2>Ateliers de professionnalisation</h2>
             <p>PROJET EN COURS ARRIVE PREMIER TRIMESTRE 2027</p>
           </div>
-          <div class="grid4" id="alist"></div>
+          <div class="grid3" id="alist"></div>
         </div>
       </div>
       <div class="band alt">
@@ -240,102 +245,119 @@
           </div>
         </div>
       </div>
-      <div class="band alt">
-        <div class="wrap">
-          <h2>Badges certifiants</h2>
-          <p style="color:var(--mute)">Badges numériques obtenus en formation ou proposés par l'entreprise, vérifiables
-            en ligne.</p>
-          <div class="grid3" id="badges"></div>
-          <p class="sample" style="margin-top:16px">Statuts et badges donnés en exemple : mets-les à jour.</p>
-        </div>
       </div>
     </section>
 
     <!-- ============ VEILLE ============ -->
     <section data-view="veille">
+      <!-- Le sujet -->
       <div class="band">
         <div class="wrap">
           <div class="sec-h">
-            <h2>Veille technologique</h2>
-            <p>Trois thèmes suivis toute l'année</p>
+            <h2>Ma veille : le chiffrement</h2>
           </div>
-          <div class="grid4">
-            <div class="card theme"><span class="code">5G / IA</span>
-              <p style="margin:0">Network slicing, edge computing, et l'IA utilisée à la fois par les attaquants et par
-                les défenseurs.</p>
+          <div class="grid2">
+            <div>
+              <h3>C'est quoi ?</h3>
+              <p>Chiffrer, c'est rendre des données illisibles pour toute personne qui n'a pas la clé. On s'en sert
+                partout sans le voir : les sites en HTTPS, les VPN, les disques protégés par BitLocker, les messageries.</p>
+              <h3 style="margin-top:18px">Pourquoi ce sujet ?</h3>
+              <p>En alternance, je gère des comptes Microsoft 365, des postes chiffrés et des accès à distance. Et en 2026,
+                le chiffrement change beaucoup : nouveaux algorithmes, certificats plus courts, débats sur la loi.</p>
             </div>
-            <div class="card theme"><span class="code">Crypto</span>
-              <p style="margin:0">Cryptographie : chiffrement, certificats et arrivée des algorithmes post-quantiques.
-              </p>
-            </div>
-            <div class="card theme"><span class="code">Cyber</span>
-              <p style="margin:0">Rançongiciels, phishing, MFA, sauvegardes : les menaces et les parades pour une PME.
-              </p>
-            </div>
-            <div class="card theme"><span class="code">Outils</span>
-              <ul style="margin:0">
-                <li><b>Feedly</b> : flux RSS</li>
-                <li><b>Google Alertes</b></li>
-                <li><b>Notion</b> : notes datées</li>('')
-              </ul>
-            </div>
-          </div>
-          <div class="card" style="margin-top:20px">
-            <h3>Mes sources techniques</h3>
-            <div class="grid3" style="gap:4px 16px">
-              <a class="x" href="https://www.cert.ssi.gouv.fr/"><b>CF</b><span>CERT-FR<small>Alertes et avis de
-                    sécurité</small></span></a>
-              <a class="x" href="https://cyber.gouv.fr/"><b>AN</b><span>ANSSI<small>Guides et
-                    recommandations</small></span></a>
-              <a class="x" href="https://www.arcep.fr/"><b>AR</b><span>Arcep<small>Déploiement de la 5G en
-                    France</small></span></a>
-              <a class="x" href="https://www.lemagit.fr/"><b>LM</b><span>LeMagIT<small>Actualité IT et
-                    sécurité</small></span></a>
-              <a class="x" href="https://www.lemondeinformatique.fr/"><b>MI</b><span>Le Monde
-                  Informatique<small>Actualité du secteur</small></span></a>
-              <a class="x"
-                href="https://www.cybermalveillance.gouv.fr/"><b>CM</b><span>Cybermalveillance.gouv.fr<small>Arnaques en
-                    cours</small></span></a>
+            <div style="display:grid;gap:16px">
+              <div class="card"><h3>Chiffrement symétrique</h3><p style="margin:0;color:var(--mute)">Une seule clé pour
+                  fermer et ouvrir, comme un cadenas. C'est rapide, donc on l'utilise pour les données : disques, VPN.
+                  Exemple : AES.</p></div>
+              <div class="card"><h3>Chiffrement asymétrique</h3><p style="margin:0;color:var(--mute)">Deux clés, comme une
+                  boîte aux lettres : tout le monde peut déposer (clé publique), seul le propriétaire peut ouvrir (clé
+                  privée). Il sert aux certificats et à HTTPS. Exemples : RSA, courbes elliptiques.</p></div>
             </div>
           </div>
         </div>
       </div>
 
+      <!-- Ce qui change -->
       <div class="band alt">
         <div class="wrap">
           <div class="sec-h">
-            <h2>Veille juridique</h2>
-            <p>RGPD et CNIL, suivis surtout sur X (Twitter)</p>
+            <h2>Ce qui change en ce moment</h2>
           </div>
-          <div class="grid2">
-            <div class="card">
-              <h3>Les comptes que je suis sur X</h3>
-              <a class="x" href="https://x.com/CNIL"><b>@</b><span>CNIL<small>Sanctions, recommandations, rappels
-                    RGPD</small></span></a>
-              <a class="x" href="https://x.com/ANSSI_FR"><b>@</b><span>ANSSI<small>Réglementation cyber, NIS
-                    2</small></span></a>
-              <a class="x" href="https://x.com/cybervictimes"><b>@</b><span>Cybermalveillance.gouv.fr<small>Droits des
-                    victimes, arnaques</small></span></a>
-              <a class="x" href="https://x.com/NOYBeu"><b>@</b><span>noyb<small>Plaintes RGPD en
-                    Europe</small></span></a>
-            </div>
-            <div class="card">
-              <h3>Ma méthode sur X</h3>
+          <div class="tline" aria-label="Frise des grandes dates du chiffrement">
+            <div class="tl-i"><span class="tl-y">Août 2024</span><b>Nouveaux algorithmes</b><small>Premières normes post-quantiques</small></div>
+            <div class="tl-i"><span class="tl-y">Mars 2026</span><b>Certificats : 200 jours</b><small>Au lieu de 398 jours</small></div>
+            <div class="tl-i now"><span class="tl-y">Déc. 2026</span><b>Alerte NSA et ANSSI</b><small>Il faut accélérer</small></div>
+            <div class="tl-i"><span class="tl-y">Mars 2027</span><b>Certificats : 100 jours</b><small>Un renouvellement tous les 3 mois</small></div>
+            <div class="tl-i"><span class="tl-y">Mars 2029</span><b>Certificats : 47 jours</b><small>Impossible sans automatiser</small></div>
+            <div class="tl-i"><span class="tl-y">Fin 2030</span><b>Post-quantique obligatoire</b><small>Pour les systèmes sensibles (ANSSI)</small></div>
+          </div>
+
+          <div class="grid3" style="margin-top:24px">
+            <div class="card"><span class="when">Changement 1</span><h3 style="margin-top:6px">L'ordinateur quantique</h3>
+              <p>Un futur ordinateur quantique pourrait casser le chiffrement asymétrique actuel. Des pirates peuvent déjà
+                voler des données chiffrées et attendre de pouvoir les ouvrir plus tard.</p>
+              <p style="margin:0">La solution : de nouveaux algorithmes dits <b>post-quantiques</b>. L'ANSSI demande de les
+                utiliser <b>en plus</b> des anciens, par sécurité.</p></div>
+            <div class="card"><span class="when">Changement 2</span><h3 style="margin-top:6px">L'alerte de décembre 2026</h3>
+              <p>Le 2 décembre, la NSA a demandé d'accélérer le passage au post-quantique. Des entreprises d'IA auraient
+                trouvé des faiblesses dans une partie du chiffrement actuel.</p>
+              <p style="margin:0">Le 4 décembre, l'ANSSI a répondu qu'il n'y a <b>pas de danger immédiat</b>, mais qu'il
+                faut accélérer. Les détails ne sont pas confirmés.</p></div>
+            <div class="card"><span class="when">Changement 3</span><h3 style="margin-top:6px">Des certificats plus courts</h3>
+              <p style="margin:0">Le certificat d'un site HTTPS prouve son identité. Sa durée maximale baisse : 200 jours
+                aujourd'hui, 100 jours en 2027, 47 jours en 2029. Les renouveler à la main ne sera plus possible : il
+                faudra <b>automatiser</b>.</p></div>
+          </div>
+
+          <div class="grid2" style="margin-top:20px">
+            <div class="card"><span class="when">Côté loi</span><h3 style="margin-top:6px">Le chiffrement et le droit</h3>
+              <p>Le <b>RGPD</b> (article 32) cite le chiffrement comme une mesure pour protéger les données personnelles.</p>
+              <p style="margin:0">En Europe, le projet <b>Chat Control</b> veut détecter les contenus pédocriminels dans les
+                messages. En juillet 2026, l'UE l'a prolongé jusqu'en 2028, mais <b>sans toucher aux messageries chiffrées
+                de bout en bout</b> comme WhatsApp ou Signal. La version définitive est encore en discussion.</p></div>
+            <div class="card"><h3>Ce que ça change pour moi en entreprise</h3>
               <ul>
-                <li>Une <b>liste X « Veille juridique »</b> qui regroupe ces comptes, pour ne pas les perdre dans le
-                  fil.</li>
-                <li>Les <b>notifications</b> activées sur le compte de la CNIL.</li>
-                <li>Les <b>signets</b> pour garder les posts utiles, puis je vérifie sur la source officielle (<a
-                    href="https://www.cnil.fr/">cnil.fr</a>, <a href="https://www.legifrance.gouv.fr/">Légifrance</a>).
-                </li>
-                <li>Une note datée dans Notion pour chaque info retenue.</li>
+                <li><b>Lister</b> tout ce qui est chiffré : certificats, VPN, BitLocker, Microsoft 365.</li>
+                <li><b>Automatiser</b> le renouvellement des certificats avant mars 2027.</li>
+                <li><b>Demander aux fournisseurs</b> quand leurs produits passeront au post-quantique.</li>
+                <li><b>Suivre</b> les avis de l'ANSSI avant de changer quoi que ce soit.</li>
+              </ul></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sources et outils -->
+      <div class="band">
+        <div class="wrap">
+          <div class="sec-h">
+            <h2>Mes sources et mes outils</h2>
+          </div>
+          <div class="grid3">
+            <div class="card"><h3>Sites</h3>
+              <a class="x" href="https://cyber.gouv.fr/enjeux-technologiques/cryptographie-post-quantique/"><b>AN</b><span>ANSSI<small>Page sur le post-quantique</small></span></a>
+              <a class="x" href="https://www.cert.ssi.gouv.fr/"><b>CF</b><span>CERT-FR<small>Alertes de sécurité</small></span></a>
+              <a class="x" href="https://www.lemagit.fr/"><b>LM</b><span>LeMagIT<small>Actualité IT et sécurité</small></span></a>
+              <a class="x" href="https://www.lemondeinformatique.fr/"><b>MI</b><span>Le Monde Informatique<small>Actualité du secteur</small></span></a>
+            </div>
+            <div class="card"><h3>Sur X</h3>
+              <a class="x" href="https://x.com/ANSSI_FR"><b>@</b><span>ANSSI<small>Avis et recommandations</small></span></a>
+              <a class="x" href="https://x.com/CNIL"><b>@</b><span>CNIL<small>RGPD et protection des données</small></span></a>
+              <a class="x" href="https://x.com/NOYBeu"><b>@</b><span>noyb<small>Vie privée et Chat Control</small></span></a>
+            </div>
+            <div class="card"><h3>Ma méthode</h3>
+              <ul>
+                <li><b>Feedly</b> : je regroupe les flux RSS de mes sites.</li>
+                <li><b>Google Alertes</b> sur « chiffrement » et « post-quantique ».</li>
+                <li>Une <b>liste X</b> avec les comptes ci-contre, et les <b>signets</b> pour garder les posts utiles.</li>
+                <li>Je vérifie chaque info sur la source officielle, puis je l'écris dans <b>Notion</b>.</li>
               </ul>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="band">
+      <!-- Notes datées -->
+      <div class="band alt">
         <div class="wrap">
           <div class="sec-h">
             <h2>Mes notes datées</h2>
@@ -343,23 +365,15 @@
           </div>
           <div class="filters" id="filters" role="group" aria-label="Filtrer les notes"></div>
           <ul class="notes" id="notes"></ul>
-          <div class="grid2" style="margin-top:28px">
-            <div class="card">
-              <h3>Synthèse technique</h3>
-              <p>La 5G et l'IA ouvrent de nouveaux usages mais aussi de nouvelles attaques : un phishing écrit par IA ne
-                contient plus de fautes. La cryptographie se prépare aux ordinateurs quantiques avec de nouveaux
-                standards. Pour une PME comme la mienne, les bases restent les plus efficaces : MFA, mises à jour,
-                sauvegardes hors ligne et sensibilisation.</p>
-            </div>
-            <div class="card">
-              <h3>Synthèse juridique</h3>
-              <p>Le RGPD impose à l'entreprise de protéger les données personnelles : registre des traitements, durées
-                de conservation, mesures de sécurité et notification d'une violation à la CNIL sous 72 heures. En tant
-                que technicien, je suis directement concerné : les comptes, les sauvegardes et les droits d'accès que je
-                gère sont des mesures de sécurité au sens du RGPD.</p>
-            </div>
+          <div class="card" style="margin-top:28px">
+            <h3>Synthèse</h3>
+            <p>Le chiffrement protège presque tout ce que je gère au quotidien. Il est en train de changer : les
+              algorithmes actuels devront être complétés par des algorithmes post-quantiques d'ici 2030, et les
+              certificats HTTPS dureront seulement 47 jours en 2029.</p>
+            <p style="margin:0">Pour un technicien, il faut retenir trois choses : <b>savoir ce qui est chiffré</b>,
+              <b>automatiser</b> les renouvellements, et <b>pouvoir changer d'algorithme</b> facilement. La loi, elle,
+              continue de protéger le chiffrement de bout en bout, mais le débat européen n'est pas terminé.</p>
           </div>
-          <p class="sample" style="margin-top:16px">Notes et dates d'exemple : remplace-les par ta vraie veille.</p>
         </div>
       </div>
     </section>
@@ -428,13 +442,6 @@
           res: "Le domaine fonctionne : un poste branché reçoit son adresse, trouve le contrôleur de domaine et l'utilisateur peut ouvrir sa session."
         },
         {
-          id: "a2", code: "A2", t: "Projet GLPI : inventaire du parc et gestion des tickets", short: "Projet GLPI", per: "Décembre 2026", cadre: "Atelier pro", comp: [1, 2, 5],
-          ctx: "Installer GLPI pour avoir un inventaire automatique du parc et un outil de tickets pour les demandes des utilisateurs.",
-          env: ["Debian 12", "Apache, MariaDB, PHP", "GLPI et agent GLPI", "Annuaire Active Directory (LDAP)"],
-          steps: ["Installer le serveur web, la base de données et PHP sur Debian.", "Installer GLPI et sécuriser l'accès (mots de passe, dossier d'installation supprimé).", "Relier GLPI à l'Active Directory pour la connexion des utilisateurs.", "Déployer l'agent GLPI sur les postes pour remonter l'inventaire.", "Créer les catégories de tickets et tester une demande de bout en bout."],
-          res: "Le parc apparaît automatiquement dans GLPI et chaque demande devient un ticket suivi jusqu'à sa résolution."
-        },
-        {
           id: "a3", code: "A3", t: "Projet Cyber : sécuriser le réseau avec un pare-feu pfSense", short: "Projet Cyber", per: "Janvier 2027", cadre: "Atelier pro", comp: [1, 4, 5],
           ctx: "Protéger le réseau de l'entreprise fictive : filtrer les flux, isoler le serveur web dans une DMZ et donner un accès à distance sécurisé.",
           env: ["pfSense", "Zones WAN, LAN et DMZ", "VPN OpenVPN", "Nmap pour les tests"],
@@ -449,21 +456,28 @@
           res: "Chaque service a son propre réseau, reçoit son adresse par DHCP et ne voit que ce qui est autorisé."
         },
         {
-          id: "pro-m365", code: "P1", t: "Administrer les comptes et licences Microsoft 365", short: "Microsoft 365", per: "Sept. 2025 – juin 2027", cadre: "En entreprise", comp: [1, 2, 5],
+          id: "pro-m365", code: "P1", t: "Administrer les comptes et licences Microsoft 365", short: "Microsoft 365", per: "Sept. 2026 – août 2027", cadre: "En entreprise", comp: [1, 2, 5],
           ctx: "Dans mon entreprise, je suis chargé de l'environnement Microsoft 365 : chaque arrivée, départ ou changement de poste passe par moi.",
           env: ["Centre d'administration Microsoft 365", "Microsoft Entra ID", "Exchange Online / Outlook", "Procédure interne d'arrivée et de départ"],
           steps: ["Créer le compte du nouvel arrivant et lui attribuer la bonne licence.", "Ajouter l'utilisateur aux groupes et aux boîtes partagées de son service.", "Activer le MFA et l'accompagner à la première connexion.", "Réinitialiser les mots de passe et débloquer les comptes sur demande.", "Au départ : bloquer la connexion, convertir la boîte en boîte partagée et libérer la licence."],
           res: "Les comptes sont prêts le jour de l'arrivée, aucune licence n'est payée pour rien et les accès des anciens salariés sont coupés."
         },
         {
-          id: "pro-assistance", code: "P2", t: "Traiter les demandes d'assistance des utilisateurs", short: "Assistance", per: "Sept. 2025 – juin 2027", cadre: "En entreprise", comp: [2, 5],
+          id: "pro-assistance", code: "P2", t: "Traiter les demandes d'assistance des utilisateurs", short: "Assistance", per: "Sept. 2026 – août 2027", cadre: "En entreprise", comp: [2, 5],
           ctx: "Les salariés m'envoient leurs problèmes : Outlook qui ne synchronise plus, imprimante, accès à un dossier partagé, poste lent.",
           env: ["Outil de tickets de l'entreprise", "Prise en main à distance", "Postes Windows 11", "Base de connaissances interne"],
           steps: ["Recevoir la demande et créer un ticket.", "Qualifier : incident ou demande, urgence, nombre de personnes touchées.", "Diagnostiquer et résoudre, ou transmettre au prestataire si besoin.", "Prévenir l'utilisateur et clôturer le ticket.", "Rédiger une fiche dans la base de connaissances si le problème revient."],
           res: "Chaque demande est tracée et les problèmes fréquents ont maintenant une fiche de résolution rapide."
         },
         {
-          id: "portfolio", code: "P3", t: "Concevoir et publier mon portfolio professionnel", short: "Portfolio", per: "Nov. 2026 – juin 2027", cadre: "En autonomie", comp: [3, 4, 6],
+          id: "pro-parc", code: "P3", t: "Gérer le parc et migrer vers un nouvel outil de ticketing", short: "Parc et ticketing", per: "Sept. 2026 – août 2027", cadre: "En entreprise", comp: [1, 2, 4, 5],
+          ctx: "Mon entreprise remplace Track-It!, son ancien outil de ticketing, par GLPI. Je participe à la migration et je gère le parc informatique avec ce nouvel outil.",
+          env: ["Ancien outil : Track-It!", "Nouvel outil : GLPI", "Agent d'inventaire sur les postes", "Annuaire Active Directory"],
+          steps: ["Faire le point sur Track-It! : catégories de tickets, historique et données à garder.", "Préparer le nouvel outil : catégories, profils et droits des techniciens.", "Remonter l'inventaire du parc (postes, écrans, téléphones, licences) avec l'agent.", "Tester le traitement des tickets de bout en bout avec l'équipe de proximité.", "Expliquer le nouveau portail aux utilisateurs pour qu'ils y déclarent leurs demandes.", "Suivre le parc au quotidien : arrivées, départs, matériel en panne ou en fin de vie."],
+          res: "Les demandes et le parc sont suivis dans un seul outil, plus récent que Track-It!, avec un inventaire à jour et un historique par poste."
+        },
+        {
+          id: "portfolio", code: "P4", t: "Concevoir et publier mon portfolio professionnel", short: "Portfolio", per: "Nov. 2026 – juin 2027", cadre: "En autonomie", comp: [3, 4, 6],
           ctx: "Créer un site qui présente mon parcours, mes réalisations et ma veille, pour l'épreuve E5 et pour mes candidatures.",
           env: ["HTML et CSS", "Visual Studio Code", "Git et GitHub", "Hébergement GitHub Pages"],
           steps: ["Suivre la trame synoptique : Accueil, Épreuves, Ateliers pro, Veille.", "Coder le site en responsive, avec catégories et menu hamburger.", "Rédiger les pages de réalisations et le tableau de synthèse.", "Publier le site et rédiger les mentions légales.", "Mettre à jour la veille et les réalisations tout au long de l'année."],
@@ -472,7 +486,7 @@
       ];
       const E6 = [
         { n: "Fiche de situation 1", t: "Réseau", d: "Segmenter et sécuriser le réseau d'une PME : VLAN, routage inter-VLAN, filtrage par pare-feu et accès VPN.", links: ["a4", "a3"] },
-        { n: "Fiche de situation 2", t: "Système", d: "Mettre à disposition les services d'un domaine Windows et outiller le support : AD, DNS, DHCP, inventaire et tickets GLPI.", links: ["a1", "a2"] }
+        { n: "Fiche de situation 2", t: "Système", d: "Mettre à disposition les services d'un domaine Windows et outiller le support : AD, DNS, DHCP, inventaire et tickets.", links: ["a1", "pro-parc"] }
       ];
       /* Certifications : [nom, organisme, ce qu'elle valide, statut, chemin du PDF]
          Pour ajouter un PDF : mets le fichier dans le dossier "certifs" (à côté de index.html)
@@ -480,28 +494,25 @@
       const CERTS = [
         ["MOOC L'atelier RGPD", "CNIL", "Les bases du RGPD et de la protection des données", "Obtenue", "certCNIL.pdf"],
         ["SecNumacadémie", "ANSSI", "Les fondamentaux de la cybersécurité", "Obtenue", "certANSSI.png"],
-        ["Introduction à la méthode EBIOS Risk Manager", "Club EBIOS", "Les bases du cloud AWS", "Obtenue", "certEBIOS.png"]
-        ["MOOC L'atelier RGPD", "CNIL", "Les bases du RGPD et de la protection des données", "Obtenue", "certCNIL.pdf"],
+        ["Introduction à la méthode EBIOS Risk Manager", "Club EBIOS", "Analyser les risques cyber avec la méthode EBIOS RM", "Obtenue", "certEBIOS.png"]
       ];
-      /* Badges : [nom, description, lien vers le badge en ligne ou PDF, "" si aucun] */
-      const BADGES = [["Cisco", "Badge Credly de chaque module NetAcad validé", ""], ["Microsoft Learn", "Badges des parcours Microsoft 365 suivis en alternance", ""], ["Entreprise", "Badge de sensibilisation cybersécurité de l'entreprise", ""]];
+      /* Notes : [date, thème(s) séparés par une virgule, texte, lien de la source ou ""] */
       const NOTES = [
-        ["10/09/2026", "5G / IA", "La 5G autonome (SA) permet le network slicing : une tranche du réseau réservée à un usage, par exemple une usine."],
-        ["17/09/2026", "Crypto", "Les standards post-quantiques du NIST (FIPS 203, 204 et 205, publiés en 2024) vont remplacer peu à peu RSA et les courbes elliptiques."],
-        ["24/09/2026", "Juridique", "Sur X, la CNIL rappelle qu'une violation de données doit être notifiée sous 72 heures (article 33 du RGPD)."],
-        ["01/10/2026", "Cyber", "Mois européen de la cybersécurité : campagne de sensibilisation sur le phishing et les mots de passe."],
-        ["08/10/2026", "5G / IA", "Les attaquants utilisent l'IA générative pour écrire des mails de phishing sans fautes : la sensibilisation doit évoluer."],
-        ["29/10/2026", "Crypto", "L'ANSSI conseille une approche hybride : combiner un algorithme classique et un algorithme post-quantique pendant la transition."],
-        ["05/11/2026", "Juridique", "AI Act européen : en vigueur depuis août 2024, ses obligations s'appliquent par étapes. Vu via un fil partagé sur X, vérifié sur le site de la CNIL."],
-        ["19/11/2026", "Cyber", "Rançongiciels : la règle 3-2-1 des sauvegardes, dont une copie hors ligne, reste la meilleure parade."],
-        ["26/11/2026", "Juridique", "NIS 2 : beaucoup plus d'entreprises vont devoir appliquer des mesures de cybersécurité. Je suis le sujet sur le compte X de l'ANSSI."]
+        ["11/04/2025", "Certificats", "Les navigateurs et les autorités de certification votent : les certificats HTTPS vont durer de moins en moins longtemps, jusqu'à 47 jours en 2029.", "https://www.lemondeinformatique.fr/actualites/lire-la-duree-de-vie-des-certificats-ssl-tls-fortement-reduite-96613.html"],
+        ["15/03/2026", "Certificats", "Première étape en vigueur : un certificat HTTPS dure 200 jours au maximum, au lieu de 398. Prochaine étape : 100 jours en mars 2027.", "https://www.sectigo.com/fr/blog/validite-ssl-tls-200-jours-mars-2026"],
+        ["23/06/2026", "Post-quantique", "Les États-Unis fixent une date : leurs systèmes publics les plus importants doivent passer au post-quantique d'ici 2030-2031.", "https://www.securityweek.com/topics/PQC/"],
+        ["01/07/2026", "Post-quantique", "Microsoft avance son calendrier : ses produits les plus importants seront protégés contre le quantique d'ici 2029.", "https://thehackernews.com/search/label/Post-Quantum%20Cryptography"],
+        ["30/07/2026", "Loi", "Chat Control : l'UE prolonge jusqu'en 2028 la recherche de contenus pédocriminels dans les messages, mais pas dans les messageries chiffrées de bout en bout comme WhatsApp ou Signal.", "https://fr.euronews.com/2026/07/30/pourquoi-chat-control-est-au-coeur-du-bras-de-fer-numerique-de-lue"],
+        ["03/09/2026", "Post-quantique", "L'ANSSI et les agences des pays du G7 appellent toutes les organisations à préparer le passage au post-quantique.", "https://cyber.gouv.fr/actualites/transition-post-quantique-lanssi-et-ses-partenaires-du-g7-publient-un-appel-a-action/"],
+        ["02/12/2026", "Post-quantique", "La NSA demande d'accélérer « immédiatement ». Des entreprises d'IA auraient trouvé des faiblesses dans une partie du chiffrement actuel. Les détails ne sont pas confirmés.", "https://cyble.com/blog/post-quantum-cryptography-after-the-nsa-warning/"],
+        ["04/12/2026", "Post-quantique", "L'ANSSI rassure : les travaux publiés ne cassent rien en pratique. Mais elle garde son objectif : les systèmes sensibles en post-quantique d'ici fin 2030.", "https://cyber.gouv.fr/actualites/avis-de-lanssi-sur-avancees-permises-par-lia-et-leur-impact-sur-la-cryptographie/"]
       ];
       const VIEWS = [
         ["accueil", "Accueil", "Candidat, BTS SIO, entreprise, école, CV"],
         ["epreuves", "Épreuves", "E5 tableau de synthèse, E6 fiches de situation"],
-        ["ateliers", "Ateliers pro", "A1 AD, A2 GLPI, A3 Cyber, A4 Cisco"],
-        ["certifications", "Certifications", "Option EF3, badges certifiants"],
-        ["veille", "Veille", "Technologique et juridique"],
+        ["ateliers", "Ateliers pro", "A1 AD, A3 Cyber, A4 Cisco, et mes réalisations en entreprise"],
+        ["certifications", "Certifications", "Option EF3"],
+        ["veille", "Veille", "Le chiffrement"],
         ["mentions", "Mentions légales", "Éditeur, hébergeur, données"]
       ];
       /* ====== FIN DU CONTENU ====== */
@@ -513,9 +524,8 @@
 
       document.querySelectorAll(".cats").forEach(n => n.innerHTML = VIEWS.map(v => `<a href="#${v[0]}" data-v="${v[0]}">${v[1]}</a>`).join(""));
       $("#menuList").innerHTML = VIEWS.map(v => `<li><a href="#${v[0]}" data-v="${v[0]}">${v[1]}<small>${v[2]}</small></a></li>`).join("");
-      const pdfLink = (p, label) => p ? `<a class="pdf" href="${p}" target="_blank" rel="noopener"><span aria-hidden="true">PDF</span>${label}</a>` : `<span class="nopdf">À venir</span>`;
+      const pdfLink = (p, label) => p ? `<a class="pdf" href="${p}" target="_blank" rel="noopener"><span aria-hidden="true">${(p.split(".").pop() || "").toUpperCase()}</span>${label}</a>` : `<span class="nopdf">À venir</span>`;
       $("#certs").innerHTML = CERTS.map(c => `<tr><td data-l="Certification"><b>${c[0]}</b></td><td data-l="Organisme">${c[1]}</td><td data-l="Valide">${c[2]}</td><td data-l="Statut"><span class="tag" style="margin:0">${c[3]}</span></td><td data-l="Justificatif">${pdfLink(c[4], "Voir")}</td></tr>`).join("");
-      $("#badges").innerHTML = BADGES.map(b => `<div class="card"><h3>${b[0]}</h3><p style="margin:0 0 12px;color:var(--mute)">${b[1]}</p>${b[2] ? `<a class="pdf" href="${b[2]}" target="_blank" rel="noopener"><span aria-hidden="true">↗</span>Voir le badge</a>` : ""}</div>`).join("");
       $("#alist").innerHTML = REAL.filter(r => r.cadre === "Atelier pro").map(rcard).join("");
       $("#olist").innerHTML = REAL.filter(r => r.cadre !== "Atelier pro").map(rcard).join("");
       $("#legend").innerHTML = COMP.map((c, i) => `<li>${chip(i + 1)}<span>${c.t}</span></li>`).join("");
@@ -523,11 +533,12 @@
         REAL.map(r => `<tr><td data-l="Réalisation"><a href="#${r.id}">${r.code} · ${r.t}</a></td><td data-l="Période">${r.per}</td><td data-l="Cadre">${r.cadre}</td>${COMP.map((c, i) => `<td class="k" data-l="${c.k}">${r.comp.includes(i + 1) ? `<b style="background:${c.c}" aria-label="oui"></b>` : ""}</td>`).join("")}</tr>`).join("") + `</tbody>`;
       $("#e6").innerHTML = E6.map(f => `<div class="card"><span class="when">${f.n}</span><h3 style="margin-top:6px;font-size:28px">${f.t}</h3><p>${f.d}</p><div class="btns">${f.links.map(id => `<a class="btn ghost" href="#${id}">${byId(id).code} · ${byId(id).short}</a>`).join("")}<a class="btn" href="fiche-situation-${f.t === "Réseau" ? 1 : 2}.pdf" download>Fiche PDF</a></div></div>`).join("");
 
-      const THEMES = ["Tout", "5G / IA", "Crypto", "Cyber", "Juridique"];
+      const THEMES = ["Tout", "Post-quantique", "Certificats", "Loi"];
+      const tags = n => n[1].split(",").map(t => t.trim());
       let filt = "Tout";
       function renderNotes() {
-        const list = NOTES.filter(n => filt === "Tout" || n[1] === filt);
-        $("#notes").innerHTML = list.map(n => `<li><span class="when">${n[0]}</span><span><span class="tag" style="margin:0">${n[1]}</span></span><span>${n[2]}</span></li>`).join("");
+        const list = NOTES.filter(n => filt === "Tout" || tags(n).includes(filt)).sort((a, b) => a[0].split("/").reverse().join("") < b[0].split("/").reverse().join("") ? 1 : -1);
+        $("#notes").innerHTML = list.map(n => `<li><span class="when">${n[0]}</span><span>${tags(n).map(t => `<span class="tag" style="margin:0 6px 6px 0">${t}</span>`).join("")}</span><span>${n[2]}${n[3] ? ` <a class="src" href="${n[3]}" target="_blank" rel="noopener">Source ↗</a>` : ""}</span></li>`).join("");
         $("#ncount").textContent = `${list.length} note${list.length > 1 ? "s" : ""}`;
         $("#filters").innerHTML = THEMES.map(t => `<button type="button" aria-pressed="${t === filt}" data-t="${t}">${t}</button>`).join("");
       }
@@ -547,12 +558,8 @@
       <div class="card"><h3>Compétences mobilisées</h3><ul class="legend" style="margin:8px 0 0">${r.comp.map(n => `<li>${chip(n)}<span>${COMP[n - 1].t}</span></li>`).join("")}</ul></div>
     </div>
   </div>
-  <div class="grid2" style="margin-top:20px">
-    <div class="card"><h3>Résultat</h3><p style="margin:0">${r.res}</p></div>
-    <div class="shot">Place ici tes captures d'écran et documents de preuve</div>
-  </div>
-  <div class="btns" style="margin-top:24px;justify-content:space-between">${prev ? `<a class="btn ghost" href="#${prev.id}">← ${prev.code} · ${prev.short}</a>` : "<span></span>"}${next ? `<a class="btn ghost" href="#${next.id}">${next.code} · ${next.short} →</a>` : ""}</div>
-  ${r.cadre === "Atelier pro" ? '<p class="sample" style="margin-top:16px">Contenu de l\'atelier donné en exemple : adapte-le à ce que tu as vraiment fait.</p>' : ""}`;
+  <div class="card" style="margin-top:20px"><h3>Résultat</h3><p style="margin:0">${r.res}</p></div>
+  <div class="btns" style="margin-top:24px;justify-content:space-between">${prev ? `<a class="btn ghost" href="#${prev.id}">← ${prev.code} · ${prev.short}</a>` : "<span></span>"}${next ? `<a class="btn ghost" href="#${next.id}">${next.code} · ${next.short} →</a>` : ""}</div>`;
       }
 
       const root = document.documentElement, burger = $("#burger"), hdr = $("#top");
@@ -587,8 +594,7 @@
       COMP.forEach(c => add(`${c.k} · ${c.t}`, "Compétence E5", "tableau de synthèse bloc 1", { hash: "epreuves" }));
       E6.forEach(f => add(`${f.n} : ${f.t}`, "Épreuve E6", f.d, { hash: "epreuves" }));
       CERTS.forEach(c => add(c[0], "Certification", c.slice(1, 4).join(" ") + " EF3 pdf", c[4] ? { pdf: c[4] } : { hash: "certifications" }));
-      BADGES.forEach(b => add(`Badge ${b[0]}`, "Certification", b[1], { hash: "certifications" }));
-      NOTES.forEach(n => add(n[2].length > 70 ? n[2].slice(0, 68) + "…" : n[2], `Veille · ${n[1]} · ${n[0]}`, n[2], { hash: "veille", theme: n[1] }));
+      NOTES.forEach(n => add(n[2].length > 70 ? n[2].slice(0, 68) + "…" : n[2], `Veille · ${n[1]} · ${n[0]}`, n[2], { hash: "veille", theme: tags(n)[0] }));
       document.querySelectorAll("main section[data-view]").forEach(sec => {
         const v = sec.dataset.view; if (v === "real") return;
         sec.querySelectorAll("h2, h3, a.x").forEach(el => {
@@ -661,7 +667,7 @@
         const net = { x: narrow ? W * .26 : W * .3, y: 34 }, m365 = { x: narrow ? W * .74 : W * .7, y: 34 }, fw = { x: W / 2, y: H * .29 }, sw = { x: W / 2, y: H * .5 };
         const bw = narrow ? Math.min(160, (W - 40) / 2) : Math.min(190, (W - 80) / 3);
         const bots = narrow ? [[W * .26, H * .73], [W * .74, H * .73], [W / 2, H * .91]] : [[W * .2, H * .82], [W * .5, H * .82], [W * .8, H * .82]];
-        const lab = [["SRV-AD", "AD DS · DNS · DHCP", "var(--v1)", "a1", "A1"], ["SRV-GLPI", "Inventaire · tickets", "var(--v5)", "a2", "A2"], ["Poste client", "Windows 11", "var(--v6)", "", ""]];
+        const lab = [["SRV-AD", "AD DS · DNS · DHCP", "var(--v1)", "a1", "A1"], ["SRV-GLPI", "Parc · tickets", "var(--v5)", "pro-parc", "P3"], ["Poste client", "Windows 11", "var(--v6)", "", ""]];
         let g = `<line x1="${net.x}" y1="${net.y}" x2="${fw.x}" y2="${fw.y}" stroke="${L}" stroke-width="2"/><line x1="${m365.x}" y1="${m365.y}" x2="${fw.x}" y2="${fw.y}" stroke="${L}" stroke-width="2" stroke-dasharray="5 6"/><line x1="${fw.x}" y1="${fw.y}" x2="${sw.x}" y2="${sw.y}" stroke="${L}" stroke-width="2"/>`;
         const mid = b => (sw.y + b[1]) / 2;
         bots.forEach(b => { g += `<path d="M${sw.x} ${sw.y} L${sw.x} ${mid(b)} L${b[0]} ${mid(b)} L${b[0]} ${b[1]}" fill="none" stroke="${L}" stroke-width="2"/>` });
@@ -676,6 +682,7 @@
       }
       const ro = new ResizeObserver(() => { draw(); setH() }); ro.observe(fig);
       route();
+      document.documentElement.classList.add("ready");
     }
   </script>
 </body>
