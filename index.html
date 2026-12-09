@@ -174,6 +174,7 @@
           <div class="btns" style="margin-top:22px"><a class="btn" href="6-%20Annexe%206-1%20-%20Tableau%20de%20synth%C3%A8se%20-%20Epreuve%20E5%20-%20BTS%20SIO%202023.xlsx" download>Télécharger le tableau de synthèse officiel (.xlsx)</a></div>
         </div>
       </div>
+      <!-- ===== ÉPREUVE E6 : mise en commentaire, à revoir plus tard =====
       <div class="band alt">
         <div class="wrap">
           <div class="sec-h">
@@ -183,6 +184,7 @@
           <div class="grid2" id="e6"></div>
         </div>
       </div>
+      ===== FIN ÉPREUVE E6 ===== -->
     </section>
 
     <!-- ============ ATELIERS PRO ============ -->
@@ -501,7 +503,7 @@
       ];
       const VIEWS = [
         ["accueil", "Accueil", "Candidat, BTS SIO, entreprise, école, CV"],
-        ["epreuves", "Épreuves", "E5 tableau de synthèse, E6 fiches de situation"],
+        ["epreuves", "Épreuves", "E5 tableau de synthèse"],
         ["ateliers", "Ateliers pro", "A1 AD, A3 Cyber, A4 Cisco, et mes réalisations en entreprise"],
         ["certifications", "Certifications", "Option EF3"],
         ["veille", "Veille", "Le chiffrement"],
@@ -523,7 +525,9 @@
       $("#legend").innerHTML = COMP.map((c, i) => `<li>${chip(i + 1)}<span>${c.t}</span></li>`).join("");
       $("#synth").innerHTML = `<thead><tr><th>Réalisation</th><th>Période</th><th>Cadre</th>${COMP.map(c => `<th class="k">${c.k}</th>`).join("")}</tr></thead><tbody>` +
         REAL.map(r => `<tr><td data-l="Réalisation"><a href="#${r.id}">${r.code} · ${r.t}</a></td><td data-l="Période">${r.per}</td><td data-l="Cadre">${r.cadre}</td>${COMP.map((c, i) => `<td class="k" data-l="${c.k}">${r.comp.includes(i + 1) ? `<b style="background:${c.c}" aria-label="oui"></b>` : ""}</td>`).join("")}</tr>`).join("") + `</tbody>`;
-      $("#e6").innerHTML = E6.map(f => `<div class="card"><span class="when">${f.n}</span><h3 style="margin-top:6px;font-size:28px">${f.t}</h3><p>${f.d}</p><div class="btns">${f.links.map(id => `<a class="btn ghost" href="#${id}">${byId(id).code} · ${byId(id).short}</a>`).join("")}<a class="btn" href="fiche-situation-${f.t === "Réseau" ? 1 : 2}.pdf" download>Fiche PDF</a></div></div>`).join("");
+      // E6 en commentaire, à revoir plus tard (enlève le commentaire autour de la ligne suivante pour la réafficher)
+      /*
+      $("#e6").innerHTML = E6.map(f => `<div class="card"><span class="when">${f.n}</span><h3 style="margin-top:6px;font-size:28px">${f.t}</h3><p>${f.d}</p><div class="btns">${f.links.map(id => `<a class="btn ghost" href="#${id}">${byId(id).code} · ${byId(id).short}</a>`).join("")}<a class="btn" href="fiche-situation-${f.t === "Réseau" ? 1 : 2}.pdf" download>Fiche PDF</a></div></div>`).join(""); */
 
       const THEMES = ["Tout", "Post-quantique", "Certificats", "Loi"];
       const tags = n => n[1].split(",").map(t => t.trim());
@@ -583,7 +587,7 @@
       VIEWS.forEach(v => add(v[1], "Page", v[2], { hash: v[0] }));
       REAL.forEach(r => add(`${r.code} · ${r.short}`, r.cadre, [r.t, r.ctx, r.res, ...r.env, ...r.steps].join(" "), { hash: r.id }));
       COMP.forEach(c => add(`${c.k} · ${c.t}`, "Compétence E5", "tableau de synthèse bloc 1", { hash: "epreuves" }));
-      E6.forEach(f => add(`${f.n} : ${f.t}`, "Épreuve E6", f.d, { hash: "epreuves" }));
+      /* E6.forEach(f => add(`${f.n} : ${f.t}`, "Épreuve E6", f.d, { hash: "epreuves" })); */
       CERTS.forEach(c => add(c[0], "Certification", c.slice(1, 4).join(" ") + " EF3 pdf", c[4] ? { pdf: c[4] } : { hash: "certifications" }));
       NOTES.forEach(n => add(n[2].length > 70 ? n[2].slice(0, 68) + "…" : n[2], `Veille · ${n[1]} · ${n[0]}`, n[2], { hash: "veille", theme: tags(n)[0] }));
       document.querySelectorAll("main section[data-view]").forEach(sec => {
