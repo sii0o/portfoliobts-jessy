@@ -251,19 +251,18 @@
           <div class="grid2">
             <div>
               <h3>C'est quoi ?</h3>
-              <p>Chiffrer, c'est rendre des données illisibles pour toute personne qui n'a pas la clé. On s'en sert
-                partout sans le voir : les sites en HTTPS, les VPN, les disques protégés par BitLocker, les messageries.</p>
+              <p>Chiffrer, c'est rendre des données illisibles pour celui qui n'a pas la clé. On s'en sert tous les
+                jours : sites en HTTPS, VPN, disques BitLocker, messageries.</p>
               <h3 style="margin-top:18px">Pourquoi ce sujet ?</h3>
-              <p>En alternance, je gère des comptes Microsoft 365, des postes chiffrés et des accès à distance. Et en 2026,
-                le chiffrement change beaucoup : nouveaux algorithmes, certificats plus courts, débats sur la loi.</p>
+              <p>En alternance, je gère des comptes, des postes et des accès à distance qui reposent sur le chiffrement.
+                Et il est en train de changer.</p>
             </div>
             <div style="display:grid;gap:16px">
-              <div class="card"><h3>Chiffrement symétrique</h3><p style="margin:0;color:var(--mute)">Une seule clé pour
-                  fermer et ouvrir, comme un cadenas. C'est rapide, donc on l'utilise pour les données : disques, VPN.
-                  Exemple : AES.</p></div>
-              <div class="card"><h3>Chiffrement asymétrique</h3><p style="margin:0;color:var(--mute)">Deux clés, comme une
-                  boîte aux lettres : tout le monde peut déposer (clé publique), seul le propriétaire peut ouvrir (clé
-                  privée). Il sert aux certificats et à HTTPS. Exemples : RSA, courbes elliptiques.</p></div>
+              <div class="card"><h3>Symétrique</h3><p style="margin:0;color:var(--mute)">Une seule clé, comme un cadenas.
+                  Rapide : on l'utilise pour les données. Exemple : AES.</p></div>
+              <div class="card"><h3>Asymétrique</h3><p style="margin:0;color:var(--mute)">Deux clés, comme une boîte aux
+                  lettres : tout le monde peut déposer (clé publique), seul le propriétaire ouvre (clé privée). Sert à
+                  HTTPS et aux certificats. Exemple : RSA.</p></div>
             </div>
           </div>
         </div>
@@ -273,47 +272,34 @@
       <div class="band alt">
         <div class="wrap">
           <div class="sec-h">
-            <h2>Ce qui change en ce moment</h2>
+            <h2>Ce qui change</h2>
           </div>
-          <div class="tline" aria-label="Frise des grandes dates du chiffrement">
-            <div class="tl-i"><span class="tl-y">Août 2024</span><b>Nouveaux algorithmes</b><small>Premières normes post-quantiques</small></div>
-            <div class="tl-i"><span class="tl-y">Mars 2026</span><b>Certificats : 200 jours</b><small>Au lieu de 398 jours</small></div>
-            <div class="tl-i now"><span class="tl-y">Déc. 2026</span><b>Alerte NSA et ANSSI</b><small>Il faut accélérer</small></div>
-            <div class="tl-i"><span class="tl-y">Mars 2027</span><b>Certificats : 100 jours</b><small>Un renouvellement tous les 3 mois</small></div>
-            <div class="tl-i"><span class="tl-y">Mars 2029</span><b>Certificats : 47 jours</b><small>Impossible sans automatiser</small></div>
-            <div class="tl-i"><span class="tl-y">Fin 2030</span><b>Post-quantique obligatoire</b><small>Pour les systèmes sensibles (ANSSI)</small></div>
+          <div class="tline tl4" aria-label="Frise des grandes dates du chiffrement">
+            <div class="tl-i"><span class="tl-y">2024</span><b>Nouveaux algorithmes</b><small>Normes post-quantiques</small></div>
+            <div class="tl-i now"><span class="tl-y">Mars 2026</span><b>Certificats : 200 jours</b><small>Au lieu de 398</small></div>
+            <div class="tl-i"><span class="tl-y">Mars 2029</span><b>Certificats : 47 jours</b><small>Il faut automatiser</small></div>
+            <div class="tl-i"><span class="tl-y">Fin 2030</span><b>Post-quantique</b><small>Pour les systèmes sensibles</small></div>
           </div>
-
           <div class="grid3" style="margin-top:24px">
-            <div class="card"><span class="when">Changement 1</span><h3 style="margin-top:6px">L'ordinateur quantique</h3>
-              <p>Un futur ordinateur quantique pourrait casser le chiffrement asymétrique actuel. Des pirates peuvent déjà
-                voler des données chiffrées et attendre de pouvoir les ouvrir plus tard.</p>
-              <p style="margin:0">La solution : de nouveaux algorithmes dits <b>post-quantiques</b>. L'ANSSI demande de les
-                utiliser <b>en plus</b> des anciens, par sécurité.</p></div>
-            <div class="card"><span class="when">Changement 2</span><h3 style="margin-top:6px">L'alerte de décembre 2026</h3>
-              <p>Le 2 décembre, la NSA a demandé d'accélérer le passage au post-quantique. Des entreprises d'IA auraient
-                trouvé des faiblesses dans une partie du chiffrement actuel.</p>
-              <p style="margin:0">Le 4 décembre, l'ANSSI a répondu qu'il n'y a <b>pas de danger immédiat</b>, mais qu'il
-                faut accélérer. Les détails ne sont pas confirmés.</p></div>
-            <div class="card"><span class="when">Changement 3</span><h3 style="margin-top:6px">Des certificats plus courts</h3>
-              <p style="margin:0">Le certificat d'un site HTTPS prouve son identité. Sa durée maximale baisse : 200 jours
-                aujourd'hui, 100 jours en 2027, 47 jours en 2029. Les renouveler à la main ne sera plus possible : il
-                faudra <b>automatiser</b>.</p></div>
+            <div class="card"><span class="when">1</span><h3 style="margin-top:6px">L'ordinateur quantique</h3>
+              <p style="margin:0">Il pourrait un jour casser RSA. On prépare donc de nouveaux algorithmes,
+                dits <b>post-quantiques</b>. L'ANSSI demande de les utiliser <b>en plus</b> des anciens, et de passer les
+                systèmes sensibles en post-quantique d'ici <b>fin 2030</b>.</p></div>
+            <div class="card"><span class="when">2</span><h3 style="margin-top:6px">Des certificats plus courts</h3>
+              <p style="margin:0">Un certificat prouve l'identité d'un site HTTPS. Sa durée baisse : <b>200 jours</b>
+                aujourd'hui, <b>47 jours</b> en 2029. Les renouveler à la main ne sera plus possible : il faut
+                <b>automatiser</b>.</p></div>
+            <div class="card"><span class="when">3 · la loi</span><h3 style="margin-top:6px">Chiffrement et droit</h3>
+              <p style="margin:0">Le <b>RGPD</b> cite le chiffrement pour protéger les données. En Europe, le projet
+                <b>Chat Control</b> veut analyser les messages, mais il ne touche pas aux messageries chiffrées comme
+                WhatsApp ou Signal.</p></div>
           </div>
-
-          <div class="grid2" style="margin-top:20px">
-            <div class="card"><span class="when">Côté loi</span><h3 style="margin-top:6px">Le chiffrement et le droit</h3>
-              <p>Le <b>RGPD</b> (article 32) cite le chiffrement comme une mesure pour protéger les données personnelles.</p>
-              <p style="margin:0">En Europe, le projet <b>Chat Control</b> veut détecter les contenus pédocriminels dans les
-                messages. En juillet 2026, l'UE l'a prolongé jusqu'en 2028, mais <b>sans toucher aux messageries chiffrées
-                de bout en bout</b> comme WhatsApp ou Signal. La version définitive est encore en discussion.</p></div>
-            <div class="card"><h3>Ce que ça change pour moi en entreprise</h3>
-              <ul>
-                <li><b>Lister</b> tout ce qui est chiffré : certificats, VPN, BitLocker, Microsoft 365.</li>
-                <li><b>Automatiser</b> le renouvellement des certificats avant mars 2027.</li>
-                <li><b>Demander aux fournisseurs</b> quand leurs produits passeront au post-quantique.</li>
-                <li><b>Suivre</b> les avis de l'ANSSI avant de changer quoi que ce soit.</li>
-              </ul></div>
+          <div class="card" style="margin-top:20px"><h3>Ce que ça change pour moi</h3>
+            <ul>
+              <li>Savoir ce qui est chiffré dans l'entreprise : certificats, VPN, BitLocker.</li>
+              <li>Automatiser le renouvellement des certificats.</li>
+              <li>Suivre les recommandations de l'ANSSI.</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -326,22 +312,20 @@
           </div>
           <div class="grid3">
             <div class="card"><h3>Sites</h3>
-              <a class="x" href="https://cyber.gouv.fr/enjeux-technologiques/cryptographie-post-quantique/"><b>AN</b><span>ANSSI<small>Page sur le post-quantique</small></span></a>
+              <a class="x" href="https://cyber.gouv.fr/enjeux-technologiques/cryptographie-post-quantique/"><b>AN</b><span>ANSSI<small>Agence de cybersécurité</small></span></a>
               <a class="x" href="https://www.cert.ssi.gouv.fr/"><b>CF</b><span>CERT-FR<small>Alertes de sécurité</small></span></a>
-              <a class="x" href="https://www.lemagit.fr/"><b>LM</b><span>LeMagIT<small>Actualité IT et sécurité</small></span></a>
-              <a class="x" href="https://www.lemondeinformatique.fr/"><b>MI</b><span>Le Monde Informatique<small>Actualité du secteur</small></span></a>
+              <a class="x" href="https://www.lemondeinformatique.fr/"><b>MI</b><span>Le Monde Informatique<small>Actualité IT</small></span></a>
             </div>
             <div class="card"><h3>Sur X</h3>
               <a class="x" href="https://x.com/ANSSI_FR"><b>@</b><span>ANSSI<small>Avis et recommandations</small></span></a>
-              <a class="x" href="https://x.com/CNIL"><b>@</b><span>CNIL<small>RGPD et protection des données</small></span></a>
-              <a class="x" href="https://x.com/NOYBeu"><b>@</b><span>noyb<small>Vie privée et Chat Control</small></span></a>
+              <a class="x" href="https://x.com/CNIL"><b>@</b><span>CNIL<small>RGPD</small></span></a>
             </div>
             <div class="card"><h3>Ma méthode</h3>
               <ul>
-                <li><b>Feedly</b> : je regroupe les flux RSS de mes sites.</li>
-                <li><b>Google Alertes</b> sur « chiffrement » et « post-quantique ».</li>
-                <li>Une <b>liste X</b> avec les comptes ci-contre, et les <b>signets</b> pour garder les posts utiles.</li>
-                <li>Je vérifie chaque info sur la source officielle, puis je l'écris dans <b>Notion</b>.</li>
+                <li><b>Feedly</b> pour les flux RSS.</li>
+                <li><b>Google Alertes</b> sur « chiffrement ».</li>
+                <li>Une <b>liste X</b> avec ces comptes.</li>
+                <li>Je vérifie sur la source officielle, puis je note dans <b>Notion</b>.</li>
               </ul>
             </div>
           </div>
@@ -359,12 +343,9 @@
           <ul class="notes" id="notes"></ul>
           <div class="card" style="margin-top:28px">
             <h3>Synthèse</h3>
-            <p>Le chiffrement protège presque tout ce que je gère au quotidien. Il est en train de changer : les
-              algorithmes actuels devront être complétés par des algorithmes post-quantiques d'ici 2030, et les
-              certificats HTTPS dureront seulement 47 jours en 2029.</p>
-            <p style="margin:0">Pour un technicien, il faut retenir trois choses : <b>savoir ce qui est chiffré</b>,
-              <b>automatiser</b> les renouvellements, et <b>pouvoir changer d'algorithme</b> facilement. La loi, elle,
-              continue de protéger le chiffrement de bout en bout, mais le débat européen n'est pas terminé.</p>
+            <p style="margin:0">Le chiffrement protège presque tout ce que je gère. Il change : de nouveaux
+              algorithmes arrivent contre l'ordinateur quantique, et les certificats HTTPS vont durer beaucoup moins
+              longtemps. Pour un technicien, il faut savoir ce qui est chiffré et automatiser.</p>
           </div>
         </div>
       </div>
@@ -467,14 +448,11 @@
       ];
       /* Notes : [date, thème(s) séparés par une virgule, texte, lien de la source ou ""] */
       const NOTES = [
-        ["11/04/2025", "Certificats", "Les navigateurs et les autorités de certification votent : les certificats HTTPS vont durer de moins en moins longtemps, jusqu'à 47 jours en 2029.", "https://www.lemondeinformatique.fr/actualites/lire-la-duree-de-vie-des-certificats-ssl-tls-fortement-reduite-96613.html"],
-        ["15/03/2026", "Certificats", "Première étape en vigueur : un certificat HTTPS dure 200 jours au maximum, au lieu de 398. Prochaine étape : 100 jours en mars 2027.", "https://www.sectigo.com/fr/blog/validite-ssl-tls-200-jours-mars-2026"],
-        ["23/06/2026", "Post-quantique", "Les États-Unis fixent une date : leurs systèmes publics les plus importants doivent passer au post-quantique d'ici 2030-2031.", "https://www.securityweek.com/topics/PQC/"],
-        ["01/07/2026", "Post-quantique", "Microsoft avance son calendrier : ses produits les plus importants seront protégés contre le quantique d'ici 2029.", "https://thehackernews.com/search/label/Post-Quantum%20Cryptography"],
-        ["30/07/2026", "Loi", "Chat Control : l'UE prolonge jusqu'en 2028 la recherche de contenus pédocriminels dans les messages, mais pas dans les messageries chiffrées de bout en bout comme WhatsApp ou Signal.", "https://fr.euronews.com/2026/07/30/pourquoi-chat-control-est-au-coeur-du-bras-de-fer-numerique-de-lue"],
-        ["03/09/2026", "Post-quantique", "L'ANSSI et les agences des pays du G7 appellent toutes les organisations à préparer le passage au post-quantique.", "https://cyber.gouv.fr/actualites/transition-post-quantique-lanssi-et-ses-partenaires-du-g7-publient-un-appel-a-action/"],
-        ["02/12/2026", "Post-quantique", "La NSA demande d'accélérer « immédiatement ». Des entreprises d'IA auraient trouvé des faiblesses dans une partie du chiffrement actuel. Les détails ne sont pas confirmés.", "https://cyble.com/blog/post-quantum-cryptography-after-the-nsa-warning/"],
-        ["04/12/2026", "Post-quantique", "L'ANSSI rassure : les travaux publiés ne cassent rien en pratique. Mais elle garde son objectif : les systèmes sensibles en post-quantique d'ici fin 2030.", "https://cyber.gouv.fr/actualites/avis-de-lanssi-sur-avancees-permises-par-lia-et-leur-impact-sur-la-cryptographie/"]
+        ["11/04/2025", "Certificats", "Vote du CA/Browser Forum : les certificats HTTPS vont durer de moins en moins longtemps, jusqu'à 47 jours en 2029.", "https://www.lemondeinformatique.fr/actualites/lire-la-duree-de-vie-des-certificats-ssl-tls-fortement-reduite-96613.html"],
+        ["15/03/2026", "Certificats", "Première étape : un certificat HTTPS dure 200 jours maximum.", "https://www.sectigo.com/fr/blog/validite-ssl-tls-200-jours-mars-2026"],
+        ["30/07/2026", "Loi", "Chat Control prolongé jusqu'en 2028, sans toucher aux messageries chiffrées de bout en bout.", "https://fr.euronews.com/2026/07/30/pourquoi-chat-control-est-au-coeur-du-bras-de-fer-numerique-de-lue"],
+        ["03/09/2026", "Post-quantique", "L'ANSSI et les pays du G7 appellent à préparer le passage au post-quantique.", "https://cyber.gouv.fr/actualites/transition-post-quantique-lanssi-et-ses-partenaires-du-g7-publient-un-appel-a-action/"],
+        ["04/12/2026", "Post-quantique", "Après une alerte de la NSA, l'ANSSI dit qu'il n'y a pas de danger immédiat, mais qu'il faut accélérer : systèmes sensibles en post-quantique d'ici fin 2030.", "https://cyber.gouv.fr/actualites/avis-de-lanssi-sur-avancees-permises-par-lia-et-leur-impact-sur-la-cryptographie/"]
       ];
       const VIEWS = [
         ["accueil", "Accueil", "Candidat, BTS SIO, entreprise, école, CV"],

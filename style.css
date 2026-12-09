@@ -156,3 +156,5 @@ pre.cli{margin:0;padding:12px 14px;border-radius:10px;background:#0b0713;border:
 .gallery img.natural{aspect-ratio:auto;object-fit:contain;background:#fff}
 .gallery.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));align-items:start}
 .gallery.wide figure:only-child{max-width:900px}
+.tline.tl4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.tline.tl4{grid-template-columns:minmax(0,1fr)}}
