@@ -433,13 +433,7 @@
           steps: ["Créer les VM et donner une adresse IP fixe à chaque serveur.", "Installer AD DS sur srv1 et le promouvoir contrôleur du domaine formation.lan.", "Configurer le DNS : zones de recherche directe et inversée.", "Installer le DHCP, créer l'étendue et l'autoriser dans l'Active Directory.", "Créer les unités d'organisation, les groupes et les utilisateurs.", "Joindre srv2 et srv3 au domaine, puis tester la résolution de noms et le bail DHCP."],
           res: "Le domaine fonctionne : un poste branché reçoit son adresse, trouve le contrôleur de domaine et l'utilisateur peut ouvrir sa session."
         },
-        {
-          id: "a3", code: "A3", t: "Projet Cyber : sécuriser le réseau avec un pare-feu pfSense", short: "Projet Cyber", per: "Janvier 2027", cadre: "Atelier pro", comp: [1, 4, 5],
-          ctx: "Protéger le réseau de l'entreprise fictive : filtrer les flux, isoler le serveur web dans une DMZ et donner un accès à distance sécurisé.",
-          env: ["pfSense", "Zones WAN, LAN et DMZ", "VPN OpenVPN", "Nmap pour les tests"],
-          steps: ["Installer pfSense avec trois interfaces : WAN, LAN et DMZ.", "Tout bloquer par défaut, puis n'ouvrir que les flux utiles.", "Publier le serveur web de la DMZ avec une règle de NAT.", "Mettre en place un VPN pour les salariés en télétravail.", "Tester depuis l'extérieur avec Nmap et lire les journaux du pare-feu."],
-          res: "Seuls les ports prévus sont ouverts, le LAN n'est pas joignable depuis Internet et le VPN fonctionne."
-        },
+        {"id": "a3", "code": "A3", "t": "Configuration de switch et de routeur : VLAN, trunk, routage inter-VLAN et DHCP", "short": "Switch et routeur", "per": "Décembre 2026", "cadre": "Atelier pro", "comp": [1, 4, 5], "ctx": "En TP, j'ai séparé le réseau d'une entreprise en deux services : la Direction (VLAN 10) et la Comptabilité (VLAN 20). Il fallait ensuite que les deux réseaux puissent communiquer et que les postes reçoivent leur adresse IP automatiquement. J'ai d'abord fait une maquette dans Cisco Packet Tracer, puis j'ai tout configuré sur du vrai matériel Cisco.", "env": ["Switch d'accès Cisco Catalyst 2960-S (niveau 2)", "Switch Cisco Catalyst 3560 v2 PoE-48 (niveau 3), utilisé comme routeur", "Câble console et MobaXterm / PuTTY", "Cisco Packet Tracer pour la maquette (switch 2960 et routeur 2621XM)", "VLAN 10 Direction : 192.168.10.0/24, VLAN 20 Compta : 192.168.20.0/24"], "steps": [{"t": "Préparer le poste : relier le PC au switch avec le câble console, ouvrir une session avec MobaXterm ou PuTTY, puis relier le switch d'accès au switch de niveau 3 avec un câble RJ45."}, {"t": "Faire la maquette dans Packet Tracer : un switch 2960, un PC par VLAN et un routeur 2621XM. Le routeur sert de passerelle avec deux sous-interfaces, Fa0/0.10 (192.168.10.254) et Fa0/0.20 (192.168.20.254)."}, {"t": "Sur le switch d'accès 2960-S, mettre les ports 1 à 10 dans le VLAN 10 et les ports 11 à 20 dans le VLAN 20. Un PC branché sur ces ports est automatiquement dans le bon VLAN.", "code": "interface range GigabitEthernet3/0/1-10\n switchport mode access\n switchport access vlan 10\ninterface range GigabitEthernet3/0/11-20\n switchport mode access\n switchport access vlan 20"}, {"t": "Configurer le port 48 en trunk : un seul câble transporte les deux VLAN jusqu'au switch de niveau 3.", "code": "interface GigabitEthernet3/0/48\n switchport mode trunk\n switchport trunk allowed vlan 10,20"}, {"t": "Sur le 3560, activer le routage, créer les deux VLAN et configurer le trunk. Sur ce modèle, il faut préciser l'encapsulation 802.1Q avant de passer le port en trunk.", "code": "ip routing\nvlan 10\n name VLAN10\nvlan 20\n name VLAN20\ninterface FastEthernet0/48\n switchport trunk encapsulation dot1q\n switchport mode trunk\n switchport trunk allowed vlan 10,20"}, {"t": "Créer une interface virtuelle (SVI) par VLAN. Son adresse en .254 devient la passerelle des postes du VLAN, et c'est elle qui permet aux deux VLAN de communiquer.", "code": "interface Vlan10\n ip address 192.168.10.254 255.255.255.0\n no shutdown\ninterface Vlan20\n ip address 192.168.20.254 255.255.255.0\n no shutdown"}, {"t": "Configurer le serveur DHCP sur le 3560 : exclure les adresses des passerelles, puis créer un pool par VLAN avec le réseau, la passerelle et les DNS (Cloudflare 1.1.1.1 et Google 8.8.8.8).", "code": "ip dhcp excluded-address 192.168.10.254\nip dhcp excluded-address 192.168.20.254\nip dhcp pool VLAN10\n network 192.168.10.0 255.255.255.0\n default-router 192.168.10.254\n dns-server 1.1.1.1 8.8.8.8\nip dhcp pool VLAN20\n network 192.168.20.0 255.255.255.0\n default-router 192.168.20.254\n dns-server 1.1.1.1 8.8.8.8"}, {"t": "Sauvegarder la configuration sur les deux équipements, puis vérifier les VLAN, le trunk, les interfaces et les adresses données par le DHCP.", "code": "copy running-config startup-config\nshow vlan brief\nshow interfaces trunk\nshow ip interface brief\nshow ip dhcp binding"}, {"t": "À la fin du TP, remettre le switch et le routeur à zéro pour le groupe suivant.", "code": "erase startup-config\nreload"}], "res": "Les postes branchés sur les ports 1 à 10 reçoivent une adresse en 192.168.10.x, ceux des ports 11 à 20 une adresse en 192.168.20.x, avec la bonne passerelle. Les deux VLAN communiquent grâce au routage du switch de niveau 3, et la configuration est gardée après un redémarrage.", "img": [{"src": "img/a3-packet-tracer.jpg", "alt": "Maquette Packet Tracer : switch 2960, routeur 2621XM, un PC dans le VLAN 10 Direction et un dans le VLAN 20 Compta", "cap": "La maquette dans Packet Tracer : VLAN 10 Direction, VLAN 20 Compta et le routeur 2621XM en passerelle."}, {"src": "img/a3-cablage.jpg", "alt": "Switch Cisco Catalyst 3560 v2 posé sur un Catalyst 2960-S, avec des câbles RJ45 et console branchés", "cap": "Le Catalyst 3560 v2 (en haut) et le Catalyst 2960-S (en dessous), reliés par le câble du trunk."}, {"src": "img/a3-switchs.jpg", "alt": "Les deux switchs empilés sur une table, avec les câbles console bleu clair qui partent vers le PC", "cap": "Les deux switchs en salle de TP, avec les câbles console reliés au PC."}]},
         {
           id: "a4", code: "A4", t: "Projet Cisco : segmenter le réseau avec des VLAN", short: "Projet Cisco", per: "Février 2027", cadre: "Atelier pro", comp: [1, 4, 5],
           ctx: "Séparer les services de l'entreprise fictive dans des VLAN différents, tout en leur permettant de communiquer de façon contrôlée.",
@@ -477,7 +471,7 @@
         }
       ];
       const E6 = [
-        { n: "Fiche de situation 1", t: "Réseau", d: "Segmenter et sécuriser le réseau d'une PME : VLAN, routage inter-VLAN, filtrage par pare-feu et accès VPN.", links: ["a4", "a3"] },
+        { n: "Fiche de situation 1", t: "Réseau", d: "Segmenter le réseau d'une PME en VLAN, faire communiquer les VLAN et distribuer les adresses IP par DHCP sur du matériel Cisco.", links: ["a4", "a3"] },
         { n: "Fiche de situation 2", t: "Système", d: "Mettre à disposition les services d'un domaine Windows et outiller le support : AD, DNS, DHCP, inventaire et tickets.", links: ["a1", "pro-parc"] }
       ];
       /* Certifications : [nom, organisme, ce qu'elle valide, statut, chemin du PDF]
@@ -502,7 +496,7 @@
       const VIEWS = [
         ["accueil", "Accueil", "Candidat, BTS SIO, entreprise, école, CV"],
         ["epreuves", "Épreuves", "E5 tableau de synthèse, E6 fiches de situation"],
-        ["ateliers", "Ateliers pro", "A1 AD, A3 Cyber, A4 Cisco, et mes réalisations en entreprise"],
+        ["ateliers", "Ateliers pro", "A1 AD, A3 Switch et routeur, A4 Cisco, et mes réalisations en entreprise"],
         ["certifications", "Certifications", "Option EF3"],
         ["veille", "Veille", "Le chiffrement"],
         ["mentions", "Mentions légales", "Éditeur, hébergeur, données"]
@@ -544,13 +538,14 @@
   <h2 style="margin-top:8px"><span style="color:var(--v3)">${r.code}</span> ${r.t}</h2>
   <p class="lead">${r.ctx}</p>
   <div class="grid2" style="margin-top:20px">
-    <div class="card"><h3>Étapes</h3><ol class="steps">${r.steps.map(s => `<li><span>${s}</span></li>`).join("")}</ol></div>
+    <div class="card"><h3>Étapes</h3><ol class="steps">${r.steps.map(s => typeof s === "string" ? `<li><span>${s}</span></li>` : `<li><div><span>${s.t}</span>${s.code ? `<pre class="cli"><code>${esc(s.code)}</code></pre>` : ""}</div></li>`).join("")}</ol></div>
     <div style="display:grid;gap:20px;align-content:start">
       <div class="card"><h3>Environnement technique</h3><ul>${r.env.map(e => `<li>${e}</li>`).join("")}</ul></div>
       <div class="card"><h3>Compétences mobilisées</h3><ul class="legend" style="margin:8px 0 0">${r.comp.map(n => `<li>${chip(n)}<span>${COMP[n - 1].t}</span></li>`).join("")}</ul></div>
     </div>
   </div>
   <div class="card" style="margin-top:20px"><h3>Résultat</h3><p style="margin:0">${r.res}</p></div>
+  ${r.img ? `<div class="gallery">${r.img.map(p => `<figure><a href="${p.src}" target="_blank" rel="noopener"><img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"></a><figcaption>${p.cap}</figcaption></figure>`).join("")}</div>` : ""}
   <div class="btns" style="margin-top:24px;justify-content:space-between">${prev ? `<a class="btn ghost" href="#${prev.id}">← ${prev.code} · ${prev.short}</a>` : "<span></span>"}${next ? `<a class="btn ghost" href="#${next.id}">${next.code} · ${next.short} →</a>` : ""}</div>`;
       }
 
@@ -581,7 +576,7 @@
       const IDX = [];
       const add = (title, sub, text, go) => IDX.push({ title, sub, go, n: norm(title), all: norm(title + " " + text) });
       VIEWS.forEach(v => add(v[1], "Page", v[2], { hash: v[0] }));
-      REAL.forEach(r => add(`${r.code} · ${r.short}`, r.cadre, [r.t, r.ctx, r.res, ...r.env, ...r.steps].join(" "), { hash: r.id }));
+      REAL.forEach(r => add(`${r.code} · ${r.short}`, r.cadre, [r.t, r.ctx, r.res, ...r.env, ...r.steps.map(s => typeof s === "string" ? s : s.t + " " + (s.code || ""))].join(" "), { hash: r.id }));
       COMP.forEach(c => add(`${c.k} · ${c.t}`, "Compétence E5", "tableau de synthèse bloc 1", { hash: "epreuves" }));
       E6.forEach(f => add(`${f.n} : ${f.t}`, "Épreuve E6", f.d, { hash: "epreuves" }));
       CERTS.forEach(c => add(c[0], "Certification", c.slice(1, 4).join(" ") + " EF3 pdf", c[4] ? { pdf: c[4] } : { hash: "certifications" }));

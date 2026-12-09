@@ -145,3 +145,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .tl-i small{color:var(--mute);font-size:14px}
 .src{color:var(--v2);font-weight:600;white-space:nowrap}
 @media(max-width:900px){.tline{grid-template-columns:minmax(0,1fr);gap:14px;padding-left:28px}.tline::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto}.tl-i{padding:0}.tl-i::before{left:-28px;top:2px}}
+
+/* Pages de réalisation : commandes et photos */
+.steps li>div{display:flex;flex-direction:column;gap:8px;min-width:0}
+pre.cli{margin:0;padding:12px 14px;border-radius:10px;background:#0b0713;border:1px solid var(--line);overflow-x:auto;font:13.5px/1.55 ui-monospace,"Cascadia Code",Consolas,monospace;color:var(--v1)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
+.gallery figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gallery figcaption{padding:12px 16px;color:var(--mute);font-size:14px}
