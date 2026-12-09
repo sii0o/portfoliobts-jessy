@@ -55,13 +55,6 @@ p{margin:0 0 12px;max-width:70ch}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--v3);color:var(--dark);font-weight:600;text-decoration:none;border:0;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
-.net{background:#100b19;border-block:1px solid var(--line)}
-.fig{position:relative;height:clamp(360px,42vw,440px)}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.fig text{font-family:Inter,sans-serif;pointer-events:none}
-.fig a rect.n{transition:fill .15s}
-.fig a:hover rect.n,.fig a:focus rect.n{fill:#2f2446}
-.cap{color:var(--mute);font-size:14px;margin-top:10px}
 .sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:18px}
 .sec-h p{margin:0;color:var(--mute)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -138,7 +131,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 @media(max-width:1340px){.bar .cats{display:none}.cats.row{display:flex}}
 @media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:820px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.notes li{grid-template-columns:minmax(0,1fr);gap:4px}}
-@media(max-width:600px){.bar{flex-wrap:wrap}.search{order:3;flex:1 1 100%}.sres{left:0;right:0;width:auto}.fig{height:470px}.cats.row{display:none}.grid4{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td,#synth td:first-child{display:flex;min-width:0;justify-content:space-between;gap:12px;border:0;padding:4px 0;text-align:right;width:auto}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.stack td.k:not(:has(b)){display:none}}
+@media(max-width:600px){.bar{flex-wrap:wrap}.search{order:3;flex:1 1 100%}.sres{left:0;right:0;width:auto}.cats.row{display:none}.grid4{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td,#synth td:first-child{display:flex;min-width:0;justify-content:space-between;gap:12px;border:0;padding:4px 0;text-align:right;width:auto}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.stack td.k:not(:has(b)){display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.hit{animation:none}}
 
 /* Veille chiffrement : frise et sources */
